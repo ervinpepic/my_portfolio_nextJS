@@ -15,7 +15,7 @@ export const systemDevCardData: Skills = {
   programmingLang: [
     {
       name: "C | C++",
-      framework: "Visual Studio Basic, Code Blocks",
+      framework: "Visual Studio, Code Blocks",
     },
     {
       name: "GoLang",
