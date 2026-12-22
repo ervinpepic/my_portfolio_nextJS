@@ -9,9 +9,9 @@ import { Skills } from "../types/Skills";
 export const systemDevCardData: Skills = {
     title: "System Programming",
   subtitles: {
-    first: "Programming languages & tools",
+    first: "Languages & IDEs",
     second: "Mobile Development",
-    secondDesc: "Android & iOS platforms",
+    secondDesc: "Native Android & iOS",
   },
   programmingLang: [
     {
@@ -19,8 +19,8 @@ export const systemDevCardData: Skills = {
       items: ["Visual Studio", "Code::Blocks"],
     },
     {
-      name: "GoLang",
-      items: ["Visual Studio Code", "GoLand"],
+      name: "Go",
+      items: ["VS Code", "GoLand"],
     },
     {
       name: "Java",

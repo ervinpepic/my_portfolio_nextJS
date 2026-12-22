@@ -17,7 +17,7 @@ import { Skills } from "../types/Skills";
 export const webDevCardData: Skills = {
   title: "Web Development",
   subtitles: {
-    first: "Programming languages and frameworks",
+    first: "Languages, frameworks & CMS",
     second: "Databases",
     secondDesc: "Relational & NoSQL data stores",
   },
@@ -39,7 +39,7 @@ export const webDevCardData: Skills = {
   otherSkills: [
     {
       name: "SQL",
-      items: ["MySQL", "Postgres"],
+      items: ["MySQL", "PostgreSQL"],
     },
     {
       name: "NoSQL",

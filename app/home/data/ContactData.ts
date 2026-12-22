@@ -20,7 +20,7 @@ export const contactData: Contact = {
     second: "Social networks",
   },
   description:
-    "You can get in touch with me through one of these social networks.",
+    "Feel free to reach out through any of the channels.",
   links: [
     {
       url: CV_URL,

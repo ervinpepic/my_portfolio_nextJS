@@ -37,7 +37,7 @@ const ContactCardBaseLayout = ({
   // Top Hero Buttons: View CV, Cover Letter & Certificates
   if (variant === "hero") {
     return (
-      <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:shrink-0 lg:flex-nowrap">
+      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-nowrap">
         {cvLinks.map((link, index) => {
           const isPrimary = index === 0;
           return (
@@ -48,8 +48,8 @@ const ContactCardBaseLayout = ({
               rel="noopener noreferrer"
               className={
                 isPrimary
-                  ? "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text sm:flex-initial sm:text-sm"
-                  : "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:flex-initial sm:text-sm"
+                ? "col-span-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text sm:col-span-1 sm:text-sm"
+                : "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:text-sm"
               }
             >
               <span

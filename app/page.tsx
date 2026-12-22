@@ -18,13 +18,13 @@ export default function Home() {
         </section>
 
         {/* 2x2 Bento Grid */}
-        <section className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <section className="mt-8 md:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           <WebDevCard />
           <SystemDevCard />
         </section>
 
         {/* Footer */}
-        <footer className="mt-12 border-t border-gh-border pt-8">
+        <footer className="mt-6 md:mt-12 border-t border-gh-border pt-3">
           <ContactCard variant="footer" />
         </footer>
       </div>

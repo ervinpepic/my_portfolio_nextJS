@@ -3,14 +3,17 @@ import { SkillGroup, Skills } from "../../types/Skills";
 const SkillGroupList = ({ groups }: { groups: SkillGroup[] }) => (
   <div className="mt-4 space-y-2.5">
     {groups.map((group) => (
-      <div key={group.name} className="flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+      <div
+        key={group.name}
+        className="flex flex-wrap items-center gap-1 sm:gap-1.5"
+      >
+        <span className="inline-flex items-center whitespace-nowrap rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400 sm:px-2.5">
           {group.name}
         </span>
         {group.items.map((item) => (
           <span
             key={item}
-            className="inline-flex items-center rounded-full border border-gh-border bg-gh-bg px-2.5 py-0.5 text-xs font-medium text-gh-text transition group-hover:border-gh-muted/40"
+            className="inline-flex items-center whitespace-nowrap rounded-full border border-gh-border bg-gh-bg px-2 py-0.5 text-xs font-medium text-gh-text transition group-hover:border-gh-muted/40 sm:px-2.5"
           >
             {item}
           </span>
@@ -19,6 +22,8 @@ const SkillGroupList = ({ groups }: { groups: SkillGroup[] }) => (
     ))}
   </div>
 );
+
+
 
 const BaseCardLayout = ({
   title,
