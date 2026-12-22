@@ -1,7 +1,8 @@
 import { validationSchema } from "@/app/certificates/components/forms/validators/YupValidationSchema";
 import { Certificate } from "@/app/certificates/types/Certificate";
 import axios from "axios";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ValidationError } from "yup";
 
 export const useDataPosting = () => {
   const API_ENDPOINT = "/api/certificates";
@@ -9,40 +10,56 @@ export const useDataPosting = () => {
   const [isCreatePostLoading, setIsCreatePostLoading] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [showErrorToast, setShowErrorToast] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const addCertificate = async (newCertificate: Certificate): Promise<void> => {
-    setIsCreatePostLoading(true);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
-    try {
-      // Validate input
-      await validationSchema.validate(newCertificate, { abortEarly: false });
+  const triggerToast = useCallback((type: "success" | "error") => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setShowSuccessToast(type === "success");
+    setShowErrorToast(type === "error");
 
-      // Post to API
-      const { status } = await axios.post(API_ENDPOINT, newCertificate);
+    toastTimerRef.current = setTimeout(() => {
+      setShowSuccessToast(false);
+      setShowErrorToast(false);
+    }, 4000);
+  }, []);
 
-      if (status === 200 || status === 201) {
-        console.log(`Certificate added: ${newCertificate.schoolName}`);
-        setShowSuccessToast(true);
-      } else {
+  const addCertificate = useCallback(
+    async (newCertificate: Certificate): Promise<boolean> => {
+      setIsCreatePostLoading(true);
+
+      try {
+        await validationSchema.validate(newCertificate, { abortEarly: false });
+
+        const { status } = await axios.post(API_ENDPOINT, newCertificate);
+
+        if (status === 200 || status === 201) {
+          triggerToast("success");
+          return true;
+        }
+
         console.error(`Unexpected status code: ${status}`);
-        setShowErrorToast(true);
+        triggerToast("error");
+        return false;
+      } catch (error: unknown) {
+        if (error instanceof ValidationError) {
+          console.error("Validation failed:", error.errors);
+        } else {
+          console.error("Post error:", error);
+        }
+        triggerToast("error");
+        return false;
+      } finally {
+        setIsCreatePostLoading(false);
       }
-    } catch (error: any) {
-      if (error.name === "ValidationError") {
-        console.error("Validation failed:", error.errors);
-      } else {
-        console.error("Post error:", error);
-      }
-      setShowErrorToast(true);
-    } finally {
-      // Toasts auto-hide
-      setTimeout(() => {
-        setShowSuccessToast(false);
-        setShowErrorToast(false);
-      }, 4000);
-      setIsCreatePostLoading(false);
-    }
-  };
+    },
+    [triggerToast]
+  );
 
   return {
     addCertificate,

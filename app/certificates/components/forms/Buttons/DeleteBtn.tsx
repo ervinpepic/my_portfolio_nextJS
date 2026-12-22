@@ -1,7 +1,5 @@
 import { CiTrash } from "react-icons/ci";
 
-const btnStyle = "w-5 h-5 border-2 border-dashed rounded-full animate-spin border-red-700"
-
 const DeleteBtn = ({
   loading,
   deleteFunction,
@@ -12,12 +10,14 @@ const DeleteBtn = ({
   return (
     <button
       onClick={deleteFunction}
-      className="text-red-700 hover:text-red-300 mx-2 mt-2"
+      disabled={loading}
+      aria-label="Delete certificate"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gh-border bg-gh-bg text-gh-muted transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
     >
       {loading ? (
-        <div className={btnStyle}></div>
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-dashed border-red-400" />
       ) : (
-        <CiTrash />
+        <CiTrash className="text-base" />
       )}
     </button>
   );

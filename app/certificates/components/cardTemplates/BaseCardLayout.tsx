@@ -21,40 +21,61 @@ const BaseCardLayout = ({
     paragraphClass,
     certLinkClass,
   } = cardStyle;
+
   return (
-    <>
+    <div className="space-y-4">
       {Object.entries(certificatesBySchool).map(
         ([schoolName, certificates]) => (
-          <div key={schoolName}>
-            <h1 className={schoolNameClass}>{schoolName}</h1>
-            <div className="grid xl:grid-cols-3 xl:gap-4 md:grid-cols-2 md:gap-3">
-              {certificates.map((certficaite, index) => (
+          <section key={schoolName}>
+            <h2 className={schoolNameClass}>{schoolName}</h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-4">
+              {certificates.map((certificate, index) => (
                 <div key={index} className={cardClass}>
-                  <div className="flex justify-end">
-                    {sessionStatus === "authenticated" && (
-                      <DeleteBtn
-                        deleteFunction={() =>
-                          handleDelete(schoolName, certficaite.title)
-                        }
-                        loading={deleteLoading}
-                      />
-                    )}
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className={certTitleClass}>{certificate.title}</h3>
+                        <h4 className={certSubtitleClass}>
+                          {certificate.subtitle}
+                        </h4>
+                      </div>
+                      {sessionStatus === "authenticated" && (
+                        <DeleteBtn
+                          deleteFunction={() =>
+                            handleDelete(schoolName, certificate.title)
+                          }
+                          loading={deleteLoading}
+                        />
+                      )}
+                    </div>
+                    <p className={paragraphClass}>{certificate.description}</p>
                   </div>
-                  <h3 className={certTitleClass}>{certficaite.title}</h3>
-                  <h4 className={certSubtitleClass}>{certficaite.subtitle}</h4>
-                  <p className={paragraphClass}>{certficaite.description}</p>
-                  <div className="p-2 m-2">
-                    <a className={certLinkClass} href={certficaite.url!}>
-                      View Certificate
-                    </a>
-                  </div>
+
+                  {certificate.url && (
+                    <div className="mt-5 border-t border-gh-border/70 pt-4">
+                      <a
+                        className={certLinkClass}
+                        href={certificate.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>View Certificate</span>
+                        <span
+                          aria-hidden="true"
+                          className="text-[10px] text-gh-muted/70"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         )
       )}
-    </>
+    </div>
   );
 };
 

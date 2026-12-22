@@ -1,18 +1,8 @@
-import { webDevCardData } from "../data/WebDevData";
 import BaseCardLayout from "./cardTemplates/BaseCardLayout";
+import { webDevCardData } from "../data/WebDevData";
 
 const WebDevCard = () => {
-  const { title, subtitles, programmingLang, otherSkills, icons } = webDevCardData;
-  return (
-    <BaseCardLayout
-      title={title}
-      programmingLanguagesSubtitle={subtitles.first}
-      programmingLang={programmingLang}
-      otherSkillsSubtitle={subtitles.second}
-      otherSkills={otherSkills}
-      icons={icons}
-    />
-  );
+  return <BaseCardLayout {...webDevCardData} />;
 };
 
 export default WebDevCard;

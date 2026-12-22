@@ -1,26 +1,36 @@
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
-import ThemeModeSwitcher from "./Theme/ThemeModeSwitcher";
-import { ThemeProvider } from "./Theme/ThemeProviderApp";
+import { Inter } from "next/font/google";
 import AuthProvider from "./auth/Provider";
 import "./globals.css";
 
-const raleway = Raleway({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  applicationName: "Ervin Pepic portfolio",
-  title: "Ervin Pepic | Portfolio",
-  description: "Software developer",
-  metadataBase: new URL("https://ervinpepic.com/"),
+  applicationName: "Ervin Pepic Portfolio",
+  title: {
+    default: "Ervin Pepic | Portfolio",
+    template: "%s | Ervin Pepic",
+  },
+  description:
+    "Full-Stack Web, Mobile & Systems Engineer specializing in TypeScript, React, Next.js, Laravel, Python, and Go.",
+  metadataBase: new URL("https://ervinpepic.com"),
+  alternates: {
+    canonical: "./",
+  },
 
   openGraph: {
-    title: "Ervin Pepic porfolio",
-    url: "https://ervinpepic.com/",
-    description: "Software developer",
+    title: "Ervin Pepic | Portfolio",
+    url: "https://ervinpepic.com",
+    siteName: "Ervin Pepic Portfolio",
+    description:
+      "Full-Stack Web, Mobile & Systems Engineer specializing in TypeScript, React, Next.js, Laravel, Python, and Go.",
     type: "website",
     images: [
       {
         url: "/static/images/profile/open_graph_profile_picture.png",
+        width: 1200,
+        height: 630,
+        alt: "Ervin Pepic — Software Developer",
       },
     ],
   },
@@ -32,18 +42,24 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    description: "Software Developer Portfolio",
-    title: "Ervin Pepic Twitter",
-    images: [
-      {
-        url: "/static/images/profile/open_graph_profile_picture.png",
-      },
-    ],
+    title: "Ervin Pepic | Portfolio",
+    description:
+      "Full-Stack Web, Mobile & Systems Engineer specializing in TypeScript, React, Next.js, Laravel, Python, and Go.",
+    images: ["/static/images/profile/open_graph_profile_picture.png"],
   },
 
   manifest: "/static/images/favicons/site.webmanifest",
   appleWebApp: true,
-  keywords: ["software developer", "portfolio", "developer", "ervin pepic"],
+  keywords: [
+    "Ervin Pepic",
+    "Software Developer",
+    "Full-Stack Developer",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Web Developer",
+    "Mobile Developer",
+  ],
 };
 
 export default function RootLayout({
@@ -54,20 +70,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${raleway.className} antialiased bg-gray-100 dark:bg-[#2c333e]
-        `}
+        className={`${inter.className} bg-gh-bg text-gh-text antialiased selection:bg-emerald-500/30 selection:text-emerald-200`}
       >
-        <ThemeProvider
-          attribute="class"
-          enableSystem={false}
-          defaultTheme="dark"
-          disableTransitionOnChange
-        >
           <AuthProvider>
-            <ThemeModeSwitcher />
             <main>{children}</main>
           </AuthProvider>
-        </ThemeProvider>
       </body>
     </html>
   );

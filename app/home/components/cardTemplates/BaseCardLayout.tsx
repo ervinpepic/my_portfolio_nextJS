@@ -1,47 +1,81 @@
-import { cardStyle } from "./CardStyle";
+import { SkillGroup, Skills } from "../../types/Skills";
 
-const BaseCardLayout = ({
-  title,
-  programmingLanguagesSubtitle,
-  otherSkillsSubtitle,
-  programmingLang,
-  otherSkills,
-  icons,
-}: {
-  title: string;
-  programmingLanguagesSubtitle: string;
-  otherSkillsSubtitle: string;
-  programmingLang: { name: string; framework: string }[];
-  otherSkills: { name: string; framework: string }[];
-  icons: React.ComponentType<{}>[];
-}) => {
-  const { cardClass, titelClass, subtitlessClass, paragraphClass, iconClass } =
-    cardStyle;
-  return (
-    <div className={cardClass}>
-      <h3 className={titelClass}>{title}</h3>
-      <h4 className={subtitlessClass}>{programmingLanguagesSubtitle}</h4>
-      {programmingLang.map((language, index) => (
-        <p key={index} className={paragraphClass}>
-          <span className="font-medium">{language.name}:&nbsp;</span>
-          {language.framework}
-        </p>
-      ))}
-      <h4 className={subtitlessClass}>{otherSkillsSubtitle}</h4>
-      {otherSkills.map((language, index) => (
-        <p key={index} className={paragraphClass}>
-          <span className="font-medium">{language.name}:&nbsp;</span>
-          {language.framework}
-        </p>
-      ))}
-      <div className={iconClass}>
-        {icons.map((Icon, index) => (
-          <span key={index} className="mx-0.5">
-            <Icon />
+const SkillGroupList = ({ groups }: { groups: SkillGroup[] }) => (
+  <div className="mt-4 space-y-2.5">
+    {groups.map((group) => (
+      <div key={group.name} className="flex flex-wrap items-center gap-1.5">
+        <span className="inline-flex items-center rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+          {group.name}
+        </span>
+        {group.items.map((item) => (
+          <span
+            key={item}
+            className="inline-flex items-center rounded-full border border-gh-border bg-gh-bg px-2.5 py-0.5 text-xs font-medium text-gh-text transition group-hover:border-gh-muted/40"
+          >
+            {item}
           </span>
         ))}
       </div>
-    </div>
+    ))}
+  </div>
+);
+
+const BaseCardLayout = ({
+  title,
+  subtitles,
+  programmingLang,
+  otherSkills,
+  primaryIcons,
+  secondaryIcons,
+}: Skills) => {
+  return (
+    <>
+      {/* Card 1: Primary Domain */}
+      <div className="group flex flex-col justify-between rounded-2xl border border-gh-border bg-gh-surface p-5 transition duration-200 hover:border-gh-muted/50 sm:p-6">
+        <div>
+          <h2 className="text-base font-semibold text-gh-text">{title}</h2>
+          <p className="mt-0.5 text-sm text-gh-muted">{subtitles.first}</p>
+          <SkillGroupList groups={programmingLang} />
+        </div>
+
+        {primaryIcons.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-gh-border/70 pt-3.5 text-lg text-gh-muted">
+            {primaryIcons.map((Icon, index) => (
+              <span
+                key={index}
+                className="inline-flex transition hover:text-gh-text"
+              >
+                <Icon />
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Card 2: Secondary Domain */}
+      <div className="group flex flex-col justify-between rounded-2xl border border-gh-border bg-gh-surface p-5 transition duration-200 hover:border-gh-muted/50 sm:p-6">
+        <div>
+          <h2 className="text-base font-semibold text-gh-text">
+            {subtitles.second}
+          </h2>
+          <p className="mt-0.5 text-sm text-gh-muted">{subtitles.secondDesc}</p>
+          <SkillGroupList groups={otherSkills} />
+        </div>
+
+        {secondaryIcons.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-gh-border/70 pt-3.5 text-lg text-gh-muted">
+            {secondaryIcons.map((Icon, index) => (
+              <span
+                key={index}
+                className="inline-flex transition hover:text-gh-text"
+              >
+                <Icon />
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   );
 };
 

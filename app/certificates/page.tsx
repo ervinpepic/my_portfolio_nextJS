@@ -5,17 +5,19 @@ import Headings from "./components/Headings";
 
 const Certificates = () => {
   return (
-    <div className="container mx-auto lg:px-24 px-4 h-dvh">
-      <Headings />
-      <Card />
+    <div className="min-h-screen bg-gh-bg px-6 py-16">
+      <div className="mx-auto w-full max-w-5xl">
+        <Headings />
+        <Card />
+      </div>
       <ScrollToTopButton />
     </div>
   );
 };
 
 export const metadata: Metadata = {
-  title: "Ervin Portfolio | Certificates",
-  description: "Ervin Pepic software developers achivement, certificates.",
+  title: "Ervin Pepic | Certificates",
+  description: "Ervin Pepic software developer achievements and certificates.",
 };
 
 export default Certificates;

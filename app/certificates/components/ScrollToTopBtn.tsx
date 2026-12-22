@@ -1,9 +1,7 @@
 "use client";
-import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { IconContext } from "react-icons";
-const btnStyle = "w-10 h-10 fixed bottom-10 right-5 px-2 rounded-full hover:scale-150 active:scale-300 duration-300 bg-gray-700 dark:bg-slate-200"
+
 const PiArrowUpThinDynamic = dynamic(
   () => import("react-icons/pi").then((module) => module.PiArrowUpThin),
   { ssr: false }
@@ -11,7 +9,6 @@ const PiArrowUpThinDynamic = dynamic(
 
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const { theme } = useTheme();
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -20,36 +17,25 @@ const ScrollToTopButton = () => {
     });
   };
 
-  const handleScroll = () => {
-    const scrollY = window.scrollY;
-    setIsVisible(scrollY > 300);
-  };
-
   useEffect(() => {
+    const handleScroll = () => {
+      setIsVisible(window.scrollY > 300);
+    };
     window.addEventListener("scroll", handleScroll);
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
+  if (!isVisible) return null;
+
   return (
     <button
-      className={`${isVisible ? "block" : "hidden"} ${btnStyle}`}
       onClick={scrollToTop}
+      aria-label="Scroll to top"
+      className="fixed bottom-6 right-6 z-40 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gh-border bg-gh-surface text-xl text-gh-muted shadow-lg backdrop-blur transition hover:border-gh-muted/50 hover:bg-gh-border/60 hover:text-gh-text"
     >
-      {theme === "dark" ? (
-        <IconContext.Provider value={{ className: "text-slate-700 text-2xl" }}>
-          <div>
-            <PiArrowUpThinDynamic />
-          </div>
-        </IconContext.Provider>
-      ) : (
-        <IconContext.Provider value={{ className: "text-slate-200 text-2xl" }}>
-          <div>
-            <PiArrowUpThinDynamic />
-          </div>
-        </IconContext.Provider>
-      )}
+      <PiArrowUpThinDynamic />
     </button>
   );
 };

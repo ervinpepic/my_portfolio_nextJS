@@ -7,23 +7,39 @@ import Link from "next/link";
 const page = async () => {
   const session = await getServerSession(authOptions);
   return (
-    <div className="container mx-auto lg:px-24 px-4 h-dvh">
-      <div className="flex flex-col mt-4 md:mt-10">
-        <div className="mt-16 lg:mt-20">
+    <div className="min-h-screen bg-gh-bg px-6 py-16">
+      <div className="mx-auto w-full max-w-4xl">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href="/certificates"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-muted transition hover:border-gh-muted/50 hover:bg-gh-border/60 hover:text-gh-text"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back to Certificates</span>
+          </Link>
+
           {session && (
-            <h1 className="text-center text-3xl font-thin tracking-wide text-gray-700 dark:text-slate-200 mb-6">
-              Logged in as {session.user?.name}
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-gh-muted">
+                Logged in as {session.user?.name}
+              </span>
               <Link
-                className={`mx-4 ${btnClassNames.btnEnabled}`}
+                className={btnClassNames.btnEnabled}
                 href="/api/auth/signout"
               >
-                LogOut
+                Log out
               </Link>
-            </h1>
+            </div>
           )}
-          <h1 className="text-center md:text-start text-2xl font-semibold tracking-wide text-gray-700 dark:text-slate-200">
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-gh-border bg-gh-surface p-6 sm:p-8">
+          <h1 className="text-2xl font-bold tracking-tight text-gh-text">
             Create a new certificate
           </h1>
+          <p className="mt-1 text-xs text-gh-muted sm:text-sm">
+            Add a new credential or award to your portfolio showcase.
+          </p>
           <CreateForm />
         </div>
       </div>

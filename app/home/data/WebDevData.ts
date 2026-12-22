@@ -19,32 +19,34 @@ export const webDevCardData: Skills = {
   subtitles: {
     first: "Programming languages and frameworks",
     second: "Databases",
+    secondDesc: "Relational & NoSQL data stores",
   },
+
   programmingLang: [
     {
       name: "TypeScript | JavaScript",
-      framework: "Angular, React, Next.js",
+      items: ["Angular", "React", "Next.js"],
     },
     {
       name: "PHP",
-      framework: "Laravel, Drupal, Wordpress",
+      items: ["Laravel", "Drupal", "WordPress"],
     },
     {
       name: "Python",
-      framework: "Django, Flask",
+      items: ["Django", "Flask"],
     },
   ],
   otherSkills: [
     {
       name: "SQL",
-      framework: "Mysql, Postgres",
+      items: ["MySQL", "Postgres"],
     },
     {
       name: "NoSQL",
-      framework: "MongoDB, Firebase",
+      items: ["MongoDB", "Firebase"],
     },
   ],
-  icons: [
+  primaryIcons: [
     TbBrandTypescript,
     RiJavascriptLine,
     PiAngularLogoLight,
@@ -57,9 +59,6 @@ export const webDevCardData: Skills = {
     TbBrandPython,
     BiLogoDjango,
     BiLogoFlask,
-    SiMysql,
-    DiPostgresql,
-    TbBrandMongodb,
-    TbBrandFirebase,
   ],
+  secondaryIcons: [SiMysql, DiPostgresql, TbBrandMongodb, TbBrandFirebase],
 };

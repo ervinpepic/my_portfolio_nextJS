@@ -1,18 +1,20 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastmodifedDate = new Date().toISOString(); 
+  const baseUrl = "https://ervinpepic.com";
+  const lastModified = new Date();
+
   return [
     {
-      url: "/",
-      lastModified: lastmodifedDate,
-      changeFrequency: "yearly",
+      url: baseUrl,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: "/certificate",
-      lastModified: lastmodifedDate,
-      changeFrequency: "yearly",
+      url: `${baseUrl}/certificates`,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
   ];

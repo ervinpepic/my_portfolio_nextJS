@@ -1,9 +1,8 @@
 const Loading = () => {
   return (
-    <div className="flex items-center justify-center h-screen">
+    <div className="flex h-screen items-center justify-center bg-gh-bg">
       <div
-        className="w-16 h-16 border-8 border-dashed rounded-full animate-spin 
-          border-slate-700 dark:border-slate-200"
+        className="h-16 w-16 animate-spin rounded-full border-8 border-dashed border-gh-text"
       ></div>
     </div>
   );

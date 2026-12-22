@@ -1,6 +1,8 @@
 import { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 
+const ALLOWED_ADMIN_EMAIL = "dev.ervinpepic@gmail.com";
+
 export const authOptions: NextAuthOptions = {
   providers: [
     GoogleProvider({
@@ -10,5 +12,10 @@ export const authOptions: NextAuthOptions = {
   ],
   session: {
     strategy: "jwt",
+  },
+  callbacks: {
+    async signIn({ user }) {
+      return user.email === ALLOWED_ADMIN_EMAIL;
+    },
   },
 };

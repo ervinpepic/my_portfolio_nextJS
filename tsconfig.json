@@ -33,7 +33,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "pages/404.tsx",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [

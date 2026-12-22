@@ -1,7 +1,9 @@
 import { FormikErrors, FormikTouched } from "formik";
 import { Certificate } from "../../../types/Certificate";
 import { btnClassNames } from "../styles/FormSyles";
-const { btnDisabled, btnEnabled} = btnClassNames;
+
+const { btnDisabled, btnEnabled } = btnClassNames;
+
 const SubmitBtn = ({
   loading,
   errors,
@@ -13,11 +15,13 @@ const SubmitBtn = ({
 }) => {
   const hasErrors =
     Object.keys(touched).length > 0 && Object.values(errors).some(Boolean);
+  const isDisabled = hasErrors || loading;
+
   return (
     <button
-      className={ hasErrors ? btnDisabled : btnEnabled }
+      className={isDisabled ? btnDisabled : btnEnabled}
       type="submit"
-      disabled={hasErrors} // Disable the button if there are errors
+      disabled={isDisabled}
     >
       {loading ? "Creating..." : "Add a certificate"}
     </button>

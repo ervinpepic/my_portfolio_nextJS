@@ -12,51 +12,39 @@ const ToastMessage = ({
   onClose: () => void;
 }) => {
   const getMessage = () => {
-    switch (formName) {
-      case "create":
-        return messageType === "success" ? successMessage : errorMessage;
-      case "delete":
-        return messageType === "success" ? successMessage : errorMessage;
-      default:
-        return "";
+    if (formName === "create" || formName === "delete") {
+      return messageType === "success" ? successMessage : errorMessage;
     }
+    return "";
   };
 
-  const getClassName = () => {
-    switch (messageType) {
-      case "success":
-        return "bg-teal-100 border-t-4 border-teal-500 text-teal-900";
-      case "danger":
-        return "bg-red-100 border-t-4 border-red-500 text-red-900";
-      default:
-        return "";
-    }
-  };
+  const isSuccess = messageType === "success";
 
   return (
     <div
-      className={`fixed right-5 top-5 ${getClassName()} rounded-b px-4 py-3 shadow-md`}
+      className={`fixed right-5 top-5 z-50 max-w-sm rounded-2xl border p-4 shadow-xl backdrop-blur ${
+        isSuccess
+          ? "border-emerald-500/30 bg-gh-surface/95 text-gh-text"
+          : "border-red-500/30 bg-gh-surface/95 text-gh-text"
+      }`}
       role="alert"
     >
-      <div className="flex">
-        <div className="py-1">
-          <svg
-            className={`fill-current h-6 w-6 ${
-              messageType === "success" ? "text-teal-500" : "text-red-500"
-            } mr-4`}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-          >
-            <path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zm12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32zM9 11V9h2v6H9v-4zm0-6h2v2H9V5z" />
-          </svg>
-        </div>
+      <div className="flex items-start gap-3 pr-6">
+        <span
+          className={`mt-1 h-2 w-2 shrink-0 rounded-full ${
+            isSuccess ? "bg-emerald-400" : "bg-red-400"
+          }`}
+        />
         <div>
-          <p className="font-bold">Notification Center</p>
-          <p className="text-sm">{getMessage()}</p>
+          <p className="text-xs font-semibold text-gh-text">
+            Notification Center
+          </p>
+          <p className="mt-0.5 text-xs text-gh-muted">{getMessage()}</p>
         </div>
         <button
           type="button"
-          className="text-xl font-semibold cursor-pointer focus:outline-none absolute top-0 right-0 mt-1 mr-2"
+          aria-label="Close notification"
+          className="absolute right-3 top-2.5 text-lg leading-none text-gh-muted transition hover:text-gh-text"
           onClick={onClose}
         >
           &times;

@@ -6,20 +6,28 @@ import WebDevCard from "./home/components/WebDevCard";
 
 export default function Home() {
   return (
-    <>
-      <div className="flex justify-center">
-        <ImageComponent />
-      </div>
-      <div className="flex flex-col items-center">
-        <HeadinsAndSubheadings />
-      </div>
-      <div className="container mx-auto lg:px-24 px-2 h-dvh">
-        <div className="grid grid-cols-1 xl:grid-cols-3 xl:gap-4 md:grid-cols-2 md:gap-3 mt-6">
+    <div className="flex min-h-screen flex-col justify-center bg-gh-bg px-6 py-16">
+      <div className="mx-auto w-full max-w-5xl">
+        {/* Hero Section */}
+        <section className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="flex items-center gap-6">
+            <ImageComponent />
+            <HeadinsAndSubheadings />
+          </div>
+          <ContactCard variant="hero" />
+        </section>
+
+        {/* 2x2 Bento Grid */}
+        <section className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           <WebDevCard />
           <SystemDevCard />
-          <ContactCard />
-        </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-12 border-t border-gh-border pt-8">
+          <ContactCard variant="footer" />
+        </footer>
       </div>
-    </>
+    </div>
   );
 }

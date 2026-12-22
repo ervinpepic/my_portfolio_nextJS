@@ -1,2 +1,19 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-gh-bg: #0d1117;
+  --color-gh-surface: #161b22;
+  --color-gh-border: #30363d;
+  --color-gh-text: #e6edf3;
+  --color-gh-muted: #8b949e;
+}
+
+@layer base {
+  html,
+  body {
+    color-scheme: dark;
+    background-color: var(--color-gh-bg);
+    color: var(--color-gh-text);
+  }
+}

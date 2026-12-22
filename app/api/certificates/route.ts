@@ -1,4 +1,3 @@
-
 import { authOptions } from "@/app/auth/authOptions";
 import { validationSchema } from "@/app/certificates/components/forms/validators/YupValidationSchema";
 import { Certificate } from "@/app/certificates/types/Certificate";
@@ -14,7 +13,7 @@ import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import * as Yup from "yup";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const orderedCertificateList = query(
       collection(firestoreDB, "certificates"),
@@ -35,8 +34,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(certificatesBySchool, { status: 200 });
   } catch (error) {
-    console.error("Error while fetching data from Firebase: ", error);
-
+    console.error("Error while fetching data from Firebase:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
@@ -47,49 +45,52 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) {
-    return NextResponse.json({ message: 'You need to be authenticated with Google acc.' }, { status: 401 })
+    return NextResponse.json(
+      { message: "You need to be authenticated with a Google account." },
+      { status: 401 }
+    );
   }
+
   try {
     const body = await request.json();
+    await validationSchema.validate(body, { abortEarly: false });
 
-    try {
-      await validationSchema.validate(body, { abortEarly: false });
+    const { schoolName, title, subtitle, description, url } =
+      body as Certificate;
 
-      const { schoolName, title, subtitle, description, url } = body;
+    await addDoc(collection(firestoreDB, "certificates"), {
+      schoolName: schoolName.trim(),
+      title: title.trim(),
+      subtitle: subtitle.trim(),
+      description: description.trim(),
+      url: url.trim(),
+    });
 
-      // Add a new document to the "certificates" collection
-      await addDoc(collection(firestoreDB, "certificates"), {
-        schoolName,
-        title,
-        subtitle,
-        description,
-        url,
-      });
+    return NextResponse.json(
+      { message: "Certificate added successfully" },
+      { status: 201 }
+    );
+  } catch (error) {
+    if (error instanceof Yup.ValidationError) {
+      const yupErrors = error.inner.map((err) => ({
+        path: err.path,
+        message: err.message,
+      }));
 
       return NextResponse.json(
-        { message: "Certificate added successfully" },
-        { status: 200 }
-      );
-    } catch (validationError) {
-      if (validationError instanceof Yup.ValidationError) {
-        const yupErrors = validationError.inner.map((err) => ({
-          path: err.path,
-          message: err.message,
-        }));
-
-        return NextResponse.json(
-          { error: "Validation Error", validationErrors: yupErrors },
-          { status: 400 }
-        );
-      }
-      console.error(validationError);
-      return NextResponse.json(
-        { error: "Internal Server Error" },
-        { status: 500 }
+        { error: "Validation Error", validationErrors: yupErrors },
+        { status: 400 }
       );
     }
-  } catch (error) {
-    console.error(error);
+
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        { error: "Invalid JSON payload" },
+        { status: 400 }
+      );
+    }
+
+    console.error("Error while creating certificate:", error);
     return NextResponse.json(
       { error: "Internal Server Error" },
       { status: 500 }

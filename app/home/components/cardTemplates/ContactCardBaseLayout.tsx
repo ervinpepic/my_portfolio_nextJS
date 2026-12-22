@@ -1,61 +1,113 @@
 import Link from "next/link";
 import { PiCertificateThin } from "react-icons/pi";
-import { Links } from "../../types/Contact";
-import { cardStyle } from "./CardStyle";
+import { GoArrowUpRight } from "react-icons/go";
+import { Contact } from "../../types/Contact";
+
+const getDocumentLabel = (url: string, index: number) => {
+  const lower = url.toLowerCase();
+  if (lower.includes("cv")) return "View CV";
+  if (lower.includes("cl") || lower.includes("cover")) return "Cover Letter";
+  return `Document ${index + 1}`;
+};
+
+const getSocialLabel = (url: string, index: number) => {
+  const lower = url.toLowerCase();
+  if (lower.includes("mailto:") || lower.includes("mail")) return "Email";
+  if (lower.includes("github")) return "GitHub";
+  if (lower.includes("linkedin")) return "LinkedIn";
+  return `Link ${index + 1}`;
+};
+
+type ContactCardProps = {
+  title: Contact["title"];
+  subtitleFirst: string;
+  subtitleSecond: string;
+  description: Contact["description"];
+  cvLinks: Contact["links"];
+  contactLinks: Contact["links"];
+  variant?: "hero" | "footer";
+};
 
 const ContactCardBaseLayout = ({
-  title,
-  subtitleFirst,
-  subtitleSecond,
   description,
   cvLinks,
   contactLinks,
-}: {
-  title: string;
-  subtitleFirst: string;
-  subtitleSecond: string;
-  description: string;
-  cvLinks: Links[];
-  contactLinks: Links[];
-}) => {
-  const {
-    cardClass,
-    titelClass,
-    subtitlessClass,
-    paragraphClass,
-    iconClass,
-    linkClass,
-    linkIconSize,
-    socLinkIconSize,
-  } = cardStyle;
-  return (
-    <div className={cardClass}>
-      <h3 className={titelClass}>{title}</h3>
-      <h4 className={subtitlessClass}>{subtitleFirst}</h4>
-      <div className={iconClass}>
-        {cvLinks.map((link, index) => (
-          <a
-            key={index}
-            href={link.url}
-            className={`${linkClass} ${linkIconSize}`}
-          >
-            {<link.Icon />}
-          </a>
-        ))}
-        <Link href={"/certificates"} className={`${linkClass} ${linkIconSize}`}>
-          <PiCertificateThin />
+  variant = "footer",
+}: ContactCardProps) => {
+  // Top Hero Buttons: View CV, Cover Letter & Certificates
+  if (variant === "hero") {
+    return (
+      <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:shrink-0 lg:flex-nowrap">
+        {cvLinks.map((link, index) => {
+          const isPrimary = index === 0;
+          return (
+            <a
+              key={index}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                isPrimary
+                  ? "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text sm:flex-initial sm:text-sm"
+                  : "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:flex-initial sm:text-sm"
+              }
+            >
+              <span
+                className={`inline-flex items-center text-base ${
+                  isPrimary ? "text-gh-bg" : "text-gh-muted"
+                }`}
+              >
+                <link.Icon />
+              </span>
+              <span>{getDocumentLabel(link.url, index)}</span>
+              <span
+                aria-hidden="true"
+                className={`text-xs ${
+                  isPrimary ? "text-gh-bg/70" : "text-gh-muted"
+                }`}
+              >
+                <GoArrowUpRight />
+              </span>
+            </a>
+          );
+        })}
+
+        <Link
+          href="/certificates"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:flex-initial sm:text-sm"
+        >
+          <span className="inline-flex items-center text-base text-gh-muted">
+            <PiCertificateThin />
+          </span>
+          <span>Certificates</span>
+          <span aria-hidden="true" className="text-xs text-gh-muted">
+            <GoArrowUpRight />
+          </span>
         </Link>
       </div>
-      <h4 className={subtitlessClass}>{subtitleSecond}</h4>
-      <p className={paragraphClass}>{description}</p>
-      <div className={iconClass}>
+    );
+  }
+
+  // Bottom Footer Bar: Description & Social Networks
+  return (
+    <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <p className="text-xs text-gh-muted sm:text-sm">{description}</p>
+      <div className="flex flex-wrap items-center gap-2">
         {contactLinks.map((socLink, index) => (
           <a
             key={index}
             href={socLink.url}
-            className={`${linkClass} ${socLinkIconSize}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gh-border bg-gh-surface px-3 py-1.5 text-xs font-medium text-gh-muted transition hover:border-gh-muted/50 hover:text-gh-text"
           >
-            {<socLink.Icon />}
+            <span className="inline-flex items-center text-sm">
+              <socLink.Icon />
+            </span>
+            <span>{getSocialLabel(socLink.url, index)}</span>
+            <span aria-hidden="true" className="text-[10px] text-gh-muted/70">
+              <GoArrowUpRight />
+            </span>
           </a>
         ))}
       </div>

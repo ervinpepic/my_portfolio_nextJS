@@ -1,32 +1,17 @@
-"use client";
-import { useTheme } from "next-themes";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 const ImageComponent = () => {
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  const ImgSrc =
-    theme && theme === "light"
-      ? "/static/images/profile/profile-dark.png"
-      : "/static/images/profile/profile-light.png";
-
   return (
-    <Image
-      className="rounded-circle mt-12 md:mt-20"
-      src={ImgSrc}
-      alt="Profile Photo"
-      width={200}
-      height={200}
-      priority={true}
-    />
+    <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-gh-border bg-gh-surface shadow-xl">
+      <Image
+        src="/static/images/profile/pfp_2027.png"
+        alt="Ervin Pepic Profile Photo"
+        fill
+        preload
+        sizes="96px"
+        className="object-cover object-top"
+      />
+    </div>
   );
 };
 

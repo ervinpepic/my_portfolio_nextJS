@@ -7,43 +7,41 @@ import { TbBrandCpp, TbBrandKotlin, TbBrandSwift } from "react-icons/tb";
 import { Skills } from "../types/Skills";
 
 export const systemDevCardData: Skills = {
-  title: "System programming",
+    title: "System Programming",
   subtitles: {
-    first: "Programming language and frameworks",
+    first: "Programming languages & tools",
     second: "Mobile Development",
+    secondDesc: "Android & iOS platforms",
   },
   programmingLang: [
     {
       name: "C | C++",
-      framework: "Visual Studio, Code Blocks",
+      items: ["Visual Studio", "Code::Blocks"],
     },
     {
       name: "GoLang",
-      framework: "Visual Studio Code, GoLand",
+      items: ["Visual Studio Code", "GoLand"],
     },
     {
       name: "Java",
-      framework: "Eclipse, NetBeans",
+      items: ["Eclipse", "NetBeans"],
     },
   ],
   otherSkills: [
     {
       name: "Kotlin | Java",
-      framework: "Android Studio",
+      items: ["Android Studio"],
     },
     {
       name: "Swift",
-      framework: "Xcode",
+      items: ["Xcode"],
     },
   ],
-  icons: [
+  primaryIcons: [TbBrandCpp, FaGolang, DiVisualstudio, SiJetbrains],
+  secondaryIcons: [
     TbBrandKotlin,
-    TbBrandCpp,
     PiAndroidLogoThin,
     TbBrandSwift,
-    FaGolang,
     AiOutlineApple,
-    DiVisualstudio,
-    SiJetbrains,
   ],
 };

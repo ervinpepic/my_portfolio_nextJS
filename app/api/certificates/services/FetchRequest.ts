@@ -3,21 +3,21 @@ import axios from "axios";
 import { useCallback, useState } from "react";
 
 export const useDataFetching = () => {
-  const [fetchLoading, setFetchLoading] = useState(false);
+  const [fetchLoading, setFetchLoading] = useState(true);
 
   const fetchData = useCallback(async () => {
     try {
       setFetchLoading(true);
-      const response = await axios.get("/api/certificates");
+      const response = await axios.get<Record<string, Certificate[]>>(
+        "/api/certificates"
+      );
 
       if (response.status === 200) {
-        const certificatesBySchool: Record<string, Certificate[]> =
-          response.data;
-        return certificatesBySchool;
-      } else {
-        console.error("Error while fetching data:", response.data);
-        return {};
+        return response.data;
       }
+
+      console.error("Error while fetching data:", response.data);
+      return {};
     } catch (error) {
       console.error("Error during data fetch:", error);
       return {};

@@ -12,27 +12,30 @@ const LoadingSkeleton = ({ skeletonCount }: { skeletonCount: number }) => {
     skeletonParagraphClass2,
     skeletonLinkClass,
   } = cardStyle;
+
   return (
-    <React.Fragment>
+    <div className="space-y-4">
       {placeholderArray.map((_, rowIndex) => (
         <div key={rowIndex} className="animate-pulse">
-          <h1 className={skeletonSchoolNameClass}></h1>
-          <div className="grid xl:grid-cols-3 xl:gap-4 md:grid-cols-2 md:gap-3">
+          <div className={skeletonSchoolNameClass} />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {placeholderArray.map((_, certIndex) => (
               <div key={certIndex} className={skeletonCardClass}>
-                <h3 className={skeletonTitleClass}></h3>
-                <h4 className={skeletonSubtitleClass}></h4>
-                <p className={skeletonParagraphClass}></p>
-                <p className={skeletonParagraphClass2}></p>
-                <div className="pt-2 mt-12 mx-2">
-                  <p className={skeletonLinkClass}></p>
+                <div>
+                  <div className={skeletonTitleClass} />
+                  <div className={skeletonSubtitleClass} />
+                  <div className={skeletonParagraphClass} />
+                  <div className={skeletonParagraphClass2} />
+                </div>
+                <div className="border-t border-gh-border/80 pt-4">
+                  <div className={skeletonLinkClass} />
                 </div>
               </div>
             ))}
           </div>
         </div>
       ))}
-    </React.Fragment>
+    </div>
   );
 };
 

@@ -1,18 +1,9 @@
-import { systemDevCardData } from "../data/SysDevData";
+// SystemDevCard.tsx
 import BaseCardLayout from "./cardTemplates/BaseCardLayout";
+import { systemDevCardData } from "../data/SysDevData";
 
 const SystemDevCard = () => {
-  const { title, subtitles, programmingLang, otherSkills, icons } = systemDevCardData;
-  return (
-    <BaseCardLayout
-      title={title}
-      programmingLanguagesSubtitle={subtitles.first}
-      programmingLang={programmingLang}
-      otherSkillsSubtitle={subtitles.second}
-      otherSkills={otherSkills}
-      icons={icons}
-    />
-  );
+  return <BaseCardLayout {...systemDevCardData} />;
 };
 
 export default SystemDevCard;

@@ -25,27 +25,32 @@ const CreateForm = () => {
       description: "",
       url: "",
     },
-    validationSchema: validationSchema,
-
+    validationSchema,
     onSubmit: async (values) => {
-      try {
-        await addCertificate(values);
+      const created = await addCertificate(values);
+      if (created) {
         formik.resetForm();
-      } catch (error) {
-        console.error("Submission failed:", error);
       }
     },
   });
 
-  const { errors, touched, values, handleChange, handleSubmit } = formik;
+  const {
+    errors,
+    touched,
+    values,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+  } = formik;
   const { labelClass, initClass, errorClass } = formClass;
+
   return (
     <>
       {showSuccessToast && (
         <ToastMessage
           formName="create"
           messageType="success"
-          successMessage="Post created successfully."
+          successMessage="Certificate created successfully."
           onClose={() => setShowSuccessToast(false)}
         />
       )}
@@ -53,46 +58,47 @@ const CreateForm = () => {
         <ToastMessage
           formName="create"
           messageType="danger"
-          errorMessage="There is an error during post creation."
+          errorMessage="There was an error while creating the certificate."
           onClose={() => setShowErrorToast(false)}
         />
       )}
       <form
         onSubmit={handleSubmit}
         method="POST"
-        className="grid gap-6 md:grid-cols-2 mt-10 mb-6"
+        className="mt-8 grid gap-5 md:grid-cols-2"
       >
-        {formFields.map((field) => (
-          <div key={field.name}>
-            <label htmlFor={field.name} className={labelClass}>
-              {field.label}
-            </label>
-            <div className="mt-2" key={field.name}>
+        {formFields.map((field) => {
+          const fieldName = field.name as keyof typeof values;
+          const hasError = Boolean(errors[fieldName] && touched[fieldName]);
+
+          return (
+            <div
+              key={field.name}
+              className={field.name === "url" ? "md:col-span-2" : ""}
+            >
+              <label htmlFor={field.name} className={labelClass}>
+                {field.label}
+              </label>
               <input
                 id={field.name}
                 type={field.type}
                 name={field.name}
-                value={values[field.name as keyof typeof values]}
+                value={values[fieldName]}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder={field.placeholder}
                 autoComplete="on"
-                className={`${initClass} ${
-                  errors[field.name as keyof typeof errors] &&
-                  touched[field.name as keyof typeof errors]
-                    ? errorClass
-                    : ""
-                }`}
+                className={`${initClass} ${hasError ? errorClass : ""}`}
               />
-              {errors[field.name as keyof typeof errors] &&
-                touched[field.name as keyof typeof errors] && (
-                  <span className="text-red-700">
-                    {errors[field.name as keyof typeof errors]}
-                  </span>
-                )}
+              {hasError && (
+                <span className="mt-1.5 block text-xs text-red-400">
+                  {errors[fieldName]}
+                </span>
+              )}
             </div>
-          </div>
-        ))}
-        <div className="md:col-span-2 mt-4">
+          );
+        })}
+        <div className="mt-2 md:col-span-2">
           <SubmitBtn
             loading={isCreatePostLoading}
             errors={errors}
@@ -103,4 +109,5 @@ const CreateForm = () => {
     </>
   );
 };
+
 export default CreateForm;

@@ -1,7 +1,11 @@
 import { ContactLinks, contactData } from "../data/ContactData";
 import ContactCardBaseLayout from "./cardTemplates/ContactCardBaseLayout";
 
-const ContactCard = () => {
+const ContactCard = ({
+  variant = "footer",
+}: {
+  variant?: "hero" | "footer";
+}) => {
   const { title, subtitles, links, description } = contactData;
   return (
     <ContactCardBaseLayout
@@ -11,6 +15,7 @@ const ContactCard = () => {
       subtitleSecond={subtitles.second}
       description={description}
       contactLinks={ContactLinks}
+      variant={variant}
     />
   );
 };
