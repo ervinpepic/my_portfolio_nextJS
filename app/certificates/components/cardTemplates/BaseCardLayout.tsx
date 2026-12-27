@@ -1,3 +1,4 @@
+import { GoArrowUpRight } from "react-icons/go";
 import { Certificate } from "../../types/Certificate";
 import DeleteBtn from "../forms/Buttons/DeleteBtn";
 import { cardStyle } from "./CardStyle";
@@ -64,7 +65,7 @@ const BaseCardLayout = ({
                           aria-hidden="true"
                           className="text-[10px] text-gh-muted/70"
                         >
-                          ↗
+                          <GoArrowUpRight />
                         </span>
                       </a>
                     </div>

@@ -64,7 +64,6 @@ const ContactCardBaseLayout = ({
                     isPrimary ? "text-gh-bg/70" : "text-gh-muted"
                   }`}
                 >
-                  <GoArrowUpRight />
                 </span>
               )}
             </>
@@ -96,7 +95,7 @@ const ContactCardBaseLayout = ({
           </span>
           <span>Certificates</span>
           <span aria-hidden="true" className="text-xs text-gh-muted">
-            <GoArrowUpRight />
+
           </span>
         </Link>
       </div>
