@@ -34,7 +34,7 @@ export const cvData = {
     experience: [
     // Active / Ongoing Roles (Most Recent Start Date First)
     {
-      role: "Software Developer",
+      role: "Full-Stack Software Engineer",
       company: "GlobeAbc",
       projectUrl: "https://globeabc.com",
       projectLabel: "globeabc.com",
@@ -47,7 +47,7 @@ export const cvData = {
       stack: ["Laravel", "Angular", "JavaScript", "PostgreSQL", "Firebase", "Stripe"],
     },
     {
-      role: "Full-Stack & Software Developer",
+      role: "Full-Stack Software Engineer",
       company: "Muftijstvo Sandžačko",
       projectUrl: "https://vakufmape.org",
       projectLabel: "vakufmape.org",
@@ -75,7 +75,7 @@ export const cvData = {
 
     // Past / Completed Roles (Reverse Chronological Order)
     {
-      role: "Full-Stack Web Developer",
+      role: "Backend / Full-Stack Web Developer",
       company: "Bild-Studio",
       projectUrl: "https://bild-studio.net",
       projectLabel: "bild-studio.net",
