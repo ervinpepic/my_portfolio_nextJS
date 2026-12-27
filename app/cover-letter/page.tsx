@@ -10,7 +10,7 @@ import ImageComponent from "../home/components/Image";
 import { coverLetterData } from "./data/coverLetterData";
 
 export const metadata: Metadata = {
-  title: "Certificates",
+  title: "Cover Letter",
   description: "Software Engineer achievements and certificates of Ervin Pepic.",
 };
 

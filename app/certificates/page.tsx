@@ -16,7 +16,7 @@ const Certificates = () => {
 };
 
 export const metadata: Metadata = {
-  title: "Ervin Pepic | Certificates",
+  title: "Certificates",
   description: "Ervin Pepic software developer achievements and certificates.",
 };
 
