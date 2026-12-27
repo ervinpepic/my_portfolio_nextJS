@@ -7,8 +7,10 @@ const getDocumentLabel = (url: string, index: number) => {
   const lower = url.toLowerCase();
   if (lower.includes("cv")) return "View CV";
   if (lower.includes("cl") || lower.includes("cover")) return "Cover Letter";
+  if (lower.includes("ref")) return "References";
   return `Document ${index + 1}`;
 };
+
 
 const getSocialLabel = (url: string, index: number) => {
   const lower = url.toLowerCase();
@@ -40,18 +42,13 @@ const ContactCardBaseLayout = ({
       <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-nowrap">
         {cvLinks.map((link, index) => {
           const isPrimary = index === 0;
-          return (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                isPrimary
-                ? "col-span-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text sm:col-span-1 sm:text-sm"
-                : "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:text-sm"
-              }
-            >
+          const isInternal = link.url.startsWith("/");
+          const className = isPrimary
+            ? "col-span-2 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text sm:col-span-1 sm:text-sm"
+            : "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:text-sm";
+
+          const content = (
+            <>
               <span
                 className={`inline-flex items-center text-base ${
                   isPrimary ? "text-gh-bg" : "text-gh-muted"
@@ -60,14 +57,32 @@ const ContactCardBaseLayout = ({
                 <link.Icon />
               </span>
               <span>{getDocumentLabel(link.url, index)}</span>
-              <span
-                aria-hidden="true"
-                className={`text-xs ${
-                  isPrimary ? "text-gh-bg/70" : "text-gh-muted"
-                }`}
-              >
-                <GoArrowUpRight />
-              </span>
+              {!isInternal && (
+                <span
+                  aria-hidden="true"
+                  className={`text-xs ${
+                    isPrimary ? "text-gh-bg/70" : "text-gh-muted"
+                  }`}
+                >
+                  <GoArrowUpRight />
+                </span>
+              )}
+            </>
+          );
+
+          return isInternal ? (
+            <Link key={index} href={link.url} className={className}>
+              {content}
+            </Link>
+          ) : (
+            <a
+              key={index}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={className}
+            >
+              {content}
             </a>
           );
         })}

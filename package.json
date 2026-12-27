@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "axios": "^1.22.0",
     "firebase": "^13.5.1",
     "formik": "^2.4.9",

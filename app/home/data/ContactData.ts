@@ -4,11 +4,13 @@ import {
   PiFilesThin,
   PiGithubLogoThin,
   PiLinkedinLogoThin,
+  PiUsersThreeThin,
 } from "react-icons/pi";
 import { Contact, Links } from "../types/Contact";
 
-const CV_URL = "/static/images/pdf/cv.pdf";
-const CL_URL = "/static/images/pdf/cl.pdf";
+const CV_URL = "/cv";
+const CL_URL = "/cover-letter";
+const REF_URL = "/references";
 const MAILTO_URL = "mailto:dev.ervinpepic@gmail.com";
 const GITHUB_URL = "https://github.com/ervinpepic";
 const LINKEDIN = "https://linkedin.com/in/ervinpepic";
@@ -29,6 +31,10 @@ export const contactData: Contact = {
     {
       url: CL_URL,
       Icon: PiFilesThin,
+    },
+      {
+      url: REF_URL,
+      Icon: PiUsersThreeThin,
     },
   ],
 };
