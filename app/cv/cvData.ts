@@ -42,7 +42,7 @@ export const cvData = {
       period: "Oct 2020 – Present",
       highlights: [
         "Develop and maintain an interactive online language-learning platform powered by a Laravel backend and Angular/JavaScript frontend.",
-        "Integrated PostgreSQL and Firebase data layers alongside multi-gateway payment processing (Stripe, PayPal, WPS) and custom CMS/LMS course tools.",
+        "Integrate and manage PostgreSQL and Firebase data layers alongside multi-gateway payment processing (Stripe, PayPal, WPS) and custom CMS/LMS course tools.",
       ],
       stack: ["Laravel", "Angular", "JavaScript", "PostgreSQL", "Firebase", "Stripe"],
     },
@@ -54,7 +54,7 @@ export const cvData = {
       location: "Novi Pazar – Rožaje",
       period: "Nov 2019 – Present",
       highlights: [
-        "Architect and build cross-platform web, mobile, and desktop information systems, e-commerce solutions, and public portals.",
+        "Architect and build cross-platform web, mobile, and desktop information systems—including digital waqf/property mapping portals and e-commerce platforms.",
         "Deliver end-to-end features across Python (Django), PHP (Laravel), TypeScript (Angular), and Firebase.",
       ],
       stack: ["Python", "Django", "PHP", "Laravel", "TypeScript", "Angular", "Firebase"],
@@ -85,7 +85,7 @@ export const cvData = {
         "Engineered backend architecture for the UNIQA insurance web platform and client applications using PHP, Drupal/Symfony, and the Bsurance API.",
         "Built responsive frontend views with Twig templating while collaborating in Agile sprints via JIRA and Slack.",
       ],
-      stack: ["PHP", "Drupal", "Symfony", "Twig", "Bsurance API", "JIRA"],
+      stack: ["PHP", "Drupal", "Symfony", "Twig", "Bsurance API", "MySQL"],
     },
     {
       role: "Full-Stack Web Developer",
@@ -98,7 +98,7 @@ export const cvData = {
         "Built and maintained a custom customer polling application for a US e-commerce platform using PHP and Laravel 4.2.",
         "Collaborated remotely with distributed engineering teams using Bitbucket version control and Slack.",
       ],
-      stack: ["PHP", "Laravel", "JavaScript", "Bitbucket"],
+      stack: ["PHP", "Laravel", "JavaScript", "MySQL"],
     },
     {
       role: "Full-Stack Web Developer",
@@ -136,7 +136,7 @@ export const cvData = {
   ] as LanguageItem[],
 
   coreCompetencies: [
-    "System Administration (Linux, macOS, Windows)",
+    "Linux, macOS & Windows SysAdmin",
     "CMS & LMS Architecture",
     "REST API & Payment Integrations",
     "Problem Solving & Critical Thinking",

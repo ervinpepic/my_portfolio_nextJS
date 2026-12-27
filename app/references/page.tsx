@@ -10,8 +10,11 @@ import ImageComponent from "../home/components/Image";
 
 export const metadata: Metadata = {
   title: "References",
-  description:
-    "Professional References for Ervin Pepic — Software Engineer.",
+  description: "Professional References for Ervin Pepic — Software Engineer.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function ReferencesPage() {
@@ -113,3 +116,5 @@ export default function ReferencesPage() {
     </div>
   );
 }
+
+

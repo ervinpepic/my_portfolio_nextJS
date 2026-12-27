@@ -17,15 +17,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
   },
+  openGraph: {
+    type: "website",
+    siteName: "Ervin Pepic Portfolio",
+    title: "Ervin Pepic | Software Engineer",
+    description:
+      "Full-Stack Web, Mobile & Systems Engineer specializing in TypeScript, React, Next.js, Laravel, Python, and Go.",
+    url: "https://ervinpepic.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ervin Pepic | Software Engineer",
+    description:
+      "Full-Stack Web, Mobile & Systems Engineer specializing in TypeScript, React, Next.js, Laravel, Python, and Go.",
+  },
   icons: {
     apple: "/static/images/favicons/apple-touch-icon.png",
     icon: "/static/images/favicons/mstile-144x144.png",
   },
-
   manifest: "/static/images/favicons/site.webmanifest",
   appleWebApp: true,
   keywords: [
     "Ervin Pepic",
+    "Software Engineer",
     "Software Developer",
     "Full-Stack Developer",
     "Next.js",
@@ -35,6 +49,7 @@ export const metadata: Metadata = {
     "Mobile Developer",
   ],
 };
+
 
 export default function RootLayout({
   children,

@@ -18,8 +18,8 @@ const LoadingSkeleton = ({ skeletonCount }: { skeletonCount: number }) => {
       {placeholderArray.map((_, rowIndex) => (
         <div key={rowIndex} className="animate-pulse">
           <div className={skeletonSchoolNameClass} />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {placeholderArray.map((_, certIndex) => (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[0, 1, 2].map((certIndex) => (
               <div key={certIndex} className={skeletonCardClass}>
                 <div>
                   <div className={skeletonTitleClass} />

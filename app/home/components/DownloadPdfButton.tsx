@@ -25,19 +25,16 @@ export default function DownloadPdfButton({
       let docElement: ReactElement<DocumentProps>;
 
       if (documentType === "cv") {
-        const { default: CVPdfDocument } = await import(
-          "../../cv/components/CVPdfDocument"
-        );
+        const { default: CVPdfDocument } =
+          await import("../../cv/components/CVPdfDocument");
         docElement = <CVPdfDocument />;
       } else if (documentType === "cover-letter") {
-        const { default: CoverLetterPdfDocument } = await import(
-          "../../cover-letter/components/CoverLetterPdfDocument"
-        );
+        const { default: CoverLetterPdfDocument } =
+          await import("../../cover-letter/components/CoverLetterPdfDocument");
         docElement = <CoverLetterPdfDocument />;
       } else {
-        const { default: ReferencesPdfDocument } = await import(
-          "../../references/components/ReferencesPdfDocument"
-        );
+        const { default: ReferencesPdfDocument } =
+          await import("../../references/components/ReferencesPdfDocument");
         docElement = <ReferencesPdfDocument />;
       }
 
@@ -61,7 +58,7 @@ export default function DownloadPdfButton({
       type="button"
       onClick={handleDownload}
       disabled={isGenerating}
-      className="col-span-2 inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text disabled:cursor-wait disabled:opacity-70 sm:col-span-1 sm:text-sm"
+      className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gh-text/90 px-3.5 py-2 text-xs font-semibold text-gh-bg transition hover:bg-gh-text disabled:cursor-wait disabled:opacity-70 sm:text-sm"
     >
       <span className="inline-flex items-center text-base text-gh-bg">
         <PiDownloadSimpleThin />

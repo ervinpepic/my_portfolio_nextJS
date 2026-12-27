@@ -10,9 +10,8 @@ import ImageComponent from "../home/components/Image";
 import { coverLetterData } from "./data/coverLetterData";
 
 export const metadata: Metadata = {
-  title: "Cover Letter",
-  description:
-    "Cover Letter of Ervin Pepic — Full-Stack Web, Mobile & Systems Software Engineer.",
+  title: "Certificates",
+  description: "Software Engineer achievements and certificates of Ervin Pepic.",
 };
 
 export default function CoverLetterPage() {
@@ -27,6 +26,7 @@ export default function CoverLetterPage() {
           </div>
 
           {/* Action Buttons */}
+
           <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-nowrap">
             <DownloadPdfButton
               documentType="cover-letter"
@@ -38,6 +38,12 @@ export default function CoverLetterPage() {
               className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:text-sm"
             >
               <span>View CV</span>
+            </Link>
+            <Link
+              href="/references"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-gh-border bg-gh-surface px-3.5 py-2 text-xs font-medium text-gh-text transition hover:border-gh-muted/50 hover:bg-gh-border/60 sm:text-sm"
+            >
+              <span>References</span>
             </Link>
             <Link
               href="/"
@@ -77,7 +83,9 @@ export default function CoverLetterPage() {
             <h2 className="text-base font-semibold text-gh-text">
               Cover Letter
             </h2>
-            <span className="text-xs text-gh-muted">{coverLetterData.date}</span>
+            <span className="text-xs text-gh-muted">
+              {coverLetterData.date}
+            </span>
           </div>
 
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-gh-muted sm:text-base">
