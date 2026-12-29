@@ -31,7 +31,7 @@ export const cvData = {
   about:
     "Full-Stack Software Engineer with 8+ years of experience architecting scalable web applications, custom CMS/LMS platforms, and cross-platform software. Skilled in Python, PHP/Laravel, and TypeScript, with an MSc in Software Encryption and hands-on system administration across Linux, macOS, and Windows. Proven track record delivering reliable production systems for international remote teams, educational institutions, and public-sector portals with a focus on clean architecture and problem-solving.",
 
-    experience: [
+  experience: [
     // Active / Ongoing Roles (Most Recent Start Date First)
     {
       role: "Full-Stack Software Engineer",
@@ -44,7 +44,14 @@ export const cvData = {
         "Develop and maintain an interactive online language-learning platform powered by a Laravel backend and Angular/JavaScript frontend.",
         "Integrate and manage PostgreSQL and Firebase data layers alongside multi-gateway payment processing (Stripe, PayPal, WPS) and custom CMS/LMS course tools.",
       ],
-      stack: ["Laravel", "Angular", "JavaScript", "PostgreSQL", "Firebase", "Stripe"],
+      stack: [
+        "Laravel",
+        "Angular",
+        "JavaScript",
+        "PostgreSQL",
+        "Firebase",
+        "Stripe",
+      ],
     },
     {
       role: "Full-Stack Software Engineer",
@@ -54,11 +61,20 @@ export const cvData = {
       location: "Novi Pazar – Rožaje",
       period: "Nov 2019 – Present",
       highlights: [
-        "Architect and build cross-platform web, mobile, and desktop information systems—including digital waqf/property mapping portals and e-commerce platforms.",
-        "Deliver end-to-end features across Python (Django), PHP (Laravel), TypeScript (Angular), and Firebase.",
+        "Built and launched the initial digital waqf/property mapping portal using Angular and Bootstrap, structuring static boundary data across 14 Sandžak municipalities.",
+        "Re-engineered the platform into Vakuf Mape v3.0, migrating to Angular 22 (Signals), Tailwind CSS, and Google Maps JavaScript API with custom mobile UX and cascading search filters.",
+        "Decoupled geospatial polygon data into Firebase Firestore with client-side caching and automated production releases via GitHub Actions CI/CD to cPanel.",
       ],
-      stack: ["Python", "Django", "PHP", "Laravel", "TypeScript", "Angular", "Firebase"],
+      stack: [
+        "TypeScript",
+        "Angular",
+        "Tailwind CSS",
+        "Google Maps API",
+        "Firebase",
+        "GitHub Actions",
+      ],
     },
+
     {
       role: "Full-Stack Web Developer",
       company: "Rožaje Municipality",
@@ -111,10 +127,17 @@ export const cvData = {
         "Developed and maintained internal university web applications and administrative automation tools using Python (Django/DRF), Java, and Angular.",
         "Managed cross-platform system administration across Linux, Windows, and macOS environments.",
       ],
-      stack: ["Python", "Django", "Django REST", "Java", "TypeScript", "Angular", "Linux"],
+      stack: [
+        "Python",
+        "Django",
+        "Django REST",
+        "Java",
+        "TypeScript",
+        "Angular",
+        "Linux",
+      ],
     },
   ] as ExperienceItem[],
-
 
   education: [
     {
