@@ -33,6 +33,28 @@ export const cvData = {
 
   experience: [
     // Active / Ongoing Roles (Most Recent Start Date First)
+        // Active / Ongoing Roles (Most Recent Start Date First)
+        {
+      role: "Full-Stack Web Developer & E-Commerce Engineer",
+      company: "Bro Clothing",
+      projectUrl: "https://broclothing.me",
+      projectLabel: "broclothing.me",
+      location: "Rožaje, Montenegro",
+      period: "Nov 2026 – Present",
+      highlights: [
+        "Architected, launched, and actively maintain a men's fashion e-commerce platform combining WordPress/WooCommerce with custom Laravel backend services.",
+        "Engineered multi-attribute product variation matrices (color/size swatches), AJAX cart/wishlist workflows, and custom business logic using PHP and Laravel.",
+      ],
+      stack: [
+        "PHP",
+        "Laravel",
+        "WordPress",
+        "WooCommerce",
+        "MySQL",
+        "JavaScript",
+      ],
+    },
+
     {
       role: "Full-Stack Software Engineer",
       company: "GlobeAbc",
