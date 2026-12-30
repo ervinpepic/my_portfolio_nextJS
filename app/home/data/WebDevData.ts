@@ -12,8 +12,12 @@ import {
   TbBrandPython,
   TbBrandTypescript,
 } from "react-icons/tb";
-import { Skills } from "../types/Skills";
+import { Skills } from "../types";
 
+/** WebDevCardData object representing the skills and tools related to web development.
+ *
+ * @type {Skills} webDevCardData - An object containing information about web development skills and tools.
+ */
 export const webDevCardData: Skills = {
   title: "Web Development",
   subtitles: {

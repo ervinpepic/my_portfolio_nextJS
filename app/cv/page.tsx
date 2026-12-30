@@ -8,8 +8,11 @@ import ImageComponent from "../home/components/Image";
 import { systemDevCardData } from "../home/data/SysDevData";
 import { webDevCardData } from "../home/data/WebDevData";
 import DownloadPdfButton from "../home/components/DownloadPdfButton";
-import { cvData } from "./cvData";
-
+import { cvData } from "./data/cvData";
+/** CVPage component representing the Curriculum Vitae (CV) page of the portfolio website.
+ *
+ * @returns {JSX.Element} The rendered CVPage component.
+ */
 export const metadata: Metadata = {
   title: "CV & Resume",
   description:

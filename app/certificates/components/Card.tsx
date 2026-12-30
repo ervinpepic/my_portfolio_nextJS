@@ -3,7 +3,7 @@ import { useDataDeleting } from "@/app/api/certificates/services/DeleteRequest";
 import { useDataFetching } from "@/app/api/certificates/services/FetchRequest";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
-import { Certificate } from "../types/Certificate";
+import { Certificate } from "../types";
 import BaseCardLayout from "./cardTemplates/BaseCardLayout";
 import LoadingSkeleton from "./cardTemplates/LoadingSkeleton";
 import ToastMessage from "./forms/ToastMessage";

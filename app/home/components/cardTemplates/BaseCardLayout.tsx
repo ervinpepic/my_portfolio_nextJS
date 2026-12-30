@@ -1,5 +1,10 @@
-import { SkillGroup, Skills } from "../../types/Skills";
+import { SkillGroup, Skills } from "../../types";
 
+/** BaseCardLayout component representing a card layout for displaying skills and tools.
+ *
+ * @param {Skills} props - The props for the BaseCardLayout component.
+ * @returns {JSX.Element} The rendered BaseCardLayout component.
+ */
 const SkillGroupList = ({ groups }: { groups: SkillGroup[] }) => (
   <div className="mt-4 space-y-2.5">
     {groups.map((group) => (
@@ -22,8 +27,6 @@ const SkillGroupList = ({ groups }: { groups: SkillGroup[] }) => (
     ))}
   </div>
 );
-
-
 
 const BaseCardLayout = ({
   title,

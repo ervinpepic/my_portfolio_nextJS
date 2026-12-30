@@ -10,8 +10,9 @@ import {
 } from "@react-pdf/renderer";
 import { systemDevCardData } from "../../home/data/SysDevData";
 import { webDevCardData } from "../../home/data/WebDevData";
-import { cvData } from "../cvData";
+import { cvData } from "../data/cvData";
 
+/** Styles for the PDF document */
 const styles = StyleSheet.create({
   page: {
     paddingTop: 32,
@@ -156,6 +157,7 @@ const styles = StyleSheet.create({
   },
 });
 
+/** Component for rendering the CV as a PDF document */
 export default function CVPdfDocument() {
   const allSkillGroups = [
     ...webDevCardData.programmingLang,

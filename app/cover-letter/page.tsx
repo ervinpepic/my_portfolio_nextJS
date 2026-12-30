@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CiLocationOn, CiMail, CiPhone } from "react-icons/ci";
 import { GoArrowLeft } from "react-icons/go";
-import { cvData } from "../cv/cvData";
+import { cvData } from "../cv/data/cvData";
 import ContactCard from "../home/components/ContactCard";
 import DownloadPdfButton from "../home/components/DownloadPdfButton";
 import HeadinsAndSubheadings from "../home/components/Headings";
@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   description: "Software Engineer achievements and certificates of Ervin Pepic.",
 };
 
+/** CoverLetterPage component representing the Cover Letter page of the portfolio website.
+ *
+ * @returns {JSX.Element} The rendered CoverLetterPage component.
+ */
 export default function CoverLetterPage() {
   return (
     <div className="flex min-h-screen flex-col justify-center bg-gh-bg px-6 py-16">

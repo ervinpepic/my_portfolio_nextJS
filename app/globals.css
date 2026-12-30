@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/** Global CSS styles for the application. */
+/* Theme variables */
 @theme {
   --color-gh-bg: #0d1117;
   --color-gh-surface: #161b22;
@@ -8,7 +10,7 @@
   --color-gh-text: #e6edf3;
   --color-gh-muted: #8b949e;
 }
-
+/* Base styles */
 @layer base {
   html,
   body {
@@ -18,7 +20,7 @@
   }
 }
 
-
+/* Print styles */
 @media print {
   @page {
     size: A4;

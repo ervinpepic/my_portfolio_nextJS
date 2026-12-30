@@ -1,25 +1,6 @@
-export interface ExperienceItem {
-  role: string;
-  company: string;
-  projectUrl?: string;
-  projectLabel?: string;
-  location: string;
-  period: string;
-  highlights: string[];
-  stack: string[];
-}
+import { ExperienceItem, EducationItem, LanguageItem } from "../types"
 
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  period: string;
-}
-
-export interface LanguageItem {
-  name: string;
-  level: string;
-}
-
+/** cvData object containing all the information for the CV page. */
 export const cvData = {
   location: "Rožaje, Montenegro",
   phone: "+382 67 379 824",

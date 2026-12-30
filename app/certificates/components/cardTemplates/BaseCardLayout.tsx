@@ -1,5 +1,5 @@
 import { GoArrowUpRight } from "react-icons/go";
-import { Certificate } from "../../types/Certificate";
+import { Certificate } from "../../types";
 import DeleteBtn from "../forms/Buttons/DeleteBtn";
 import { cardStyle } from "./CardStyle";
 

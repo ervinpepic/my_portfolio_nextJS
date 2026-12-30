@@ -4,12 +4,28 @@ import type { DocumentProps } from "@react-pdf/renderer";
 import { useState, type ReactElement } from "react";
 import { PiDownloadSimpleThin } from "react-icons/pi";
 
+/** DownloadPdfButton component representing a button for downloading PDF documents.
+ *
+ * @param {DownloadPdfButtonProps} props - The props for the DownloadPdfButton component.
+ * @param {"cv" | "cover-letter" | "references"} props.documentType - The type of document to download.
+ * @param {string} props.label - The label for the button.
+ * @param {string} props.fileName - The name of the downloaded file.
+ * @returns {JSX.Element} The rendered DownloadPdfButton component.
+ */
 interface DownloadPdfButtonProps {
   documentType: "cv" | "cover-letter" | "references";
   label: string;
   fileName: string;
 }
 
+/** DownloadPdfButton component representing a button for downloading PDF documents.
+ *
+ * @param {DownloadPdfButtonProps} props - The props for the DownloadPdfButton component.
+ * @param {"cv" | "cover-letter" | "references"} props.documentType - The type of document to download.
+ * @param {string} props.label - The label for the button.
+ * @param {string} props.fileName - The name of the downloaded file.
+ * @returns {JSX.Element} The rendered DownloadPdfButton component.
+ */
 export default function DownloadPdfButton({
   documentType,
   label,

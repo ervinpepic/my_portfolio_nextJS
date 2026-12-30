@@ -1,5 +1,5 @@
 import { validationSchema } from "@/app/certificates/components/forms/validators/YupValidationSchema";
-import { Certificate } from "@/app/certificates/types/Certificate";
+import { Certificate } from "@/app/certificates/types";
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ValidationError } from "yup";

@@ -1,6 +1,6 @@
 import { authOptions } from "@/app/auth/authOptions";
 import { validationSchema } from "@/app/certificates/components/forms/validators/YupValidationSchema";
-import { Certificate } from "@/app/certificates/types/Certificate";
+import { Certificate } from "@/app/certificates/types";
 import { firestoreDB } from "@/app/firebase/config";
 import {
   addDoc,

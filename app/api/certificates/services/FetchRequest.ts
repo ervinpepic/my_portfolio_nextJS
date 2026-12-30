@@ -1,4 +1,4 @@
-import { Certificate } from "@/app/certificates/types/Certificate";
+import { Certificate } from "@/app/certificates/types";
 import axios from "axios";
 import { useCallback, useState } from "react";
 

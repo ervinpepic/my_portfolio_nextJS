@@ -1,11 +1,4 @@
-export interface ReferenceItem {
-  name: string;
-  title: string;
-  organization: string;
-  phone?: string;
-  email: string;
-  location: string;
-}
+import { ReferenceItem } from "../types";
 
 export const coverLetterData = {
   date: "December 2026",

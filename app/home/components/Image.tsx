@@ -1,5 +1,9 @@
 import Image from "next/image";
 
+/** ImageComponent representing a profile image with specific styling.
+ *
+ * @returns {JSX.Element} The rendered ImageComponent.
+ */
 const ImageComponent = () => {
   return (
     <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-gh-border bg-gh-surface shadow-xl">

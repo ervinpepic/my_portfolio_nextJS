@@ -1,5 +1,5 @@
 import { FormikErrors, FormikTouched } from "formik";
-import { Certificate } from "../../../types/Certificate";
+import { Certificate } from "../../../types";
 import { btnClassNames } from "../styles/FormSyles";
 
 const { btnDisabled, btnEnabled } = btnClassNames;

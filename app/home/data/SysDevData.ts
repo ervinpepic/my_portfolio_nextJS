@@ -4,10 +4,14 @@ import { PiAndroidLogoThin } from "react-icons/pi";
 import { SiJetbrains } from "react-icons/si";
 import { DiVisualstudio } from "react-icons/di";
 import { TbBrandCpp, TbBrandKotlin, TbBrandSwift } from "react-icons/tb";
-import { Skills } from "../types/Skills";
+import { Skills } from "../types";
 
+/** SystemDevCardData object representing the skills and tools related to system programming.
+ *
+ * @type {Skills} systemDevCardData - An object containing information about system programming skills and tools.
+ */
 export const systemDevCardData: Skills = {
-    title: "System Programming",
+  title: "System Programming",
   subtitles: {
     first: "Languages & IDEs",
     second: "Mobile Development",

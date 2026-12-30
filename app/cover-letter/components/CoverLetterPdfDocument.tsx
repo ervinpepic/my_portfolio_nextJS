@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import { cvData } from "../../cv/cvData";
+import { cvData } from "../../cv/data/cvData";
 import { coverLetterData } from "../data/coverLetterData";
 
 const styles = StyleSheet.create({

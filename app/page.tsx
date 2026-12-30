@@ -4,6 +4,10 @@ import ImageComponent from "./home/components/Image";
 import SystemDevCard from "./home/components/SystemDevCard";
 import WebDevCard from "./home/components/WebDevCard";
 
+/** Home component representing the main page of the application.
+ *
+ * @returns {JSX.Element} The rendered Home component.
+ */
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col justify-center bg-gh-bg px-6 py-16">

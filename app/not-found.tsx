@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+/** NotFound component representing the 404 error page.
+ *
+ * @returns {JSX.Element} The rendered NotFound component.
+ */
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gh-bg px-6 text-gh-text">

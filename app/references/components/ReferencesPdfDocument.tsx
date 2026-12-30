@@ -9,8 +9,12 @@ import {
   View,
 } from "@react-pdf/renderer";
 import { referencesData } from "../../cover-letter/data/coverLetterData";
-import { cvData } from "../../cv/cvData";
+import { cvData } from "../../cv/data/cvData";
 
+/** ReferencesPdfDocument component representing a PDF document containing professional references.
+ *
+ * @returns {JSX.Element} The rendered ReferencesPdfDocument component.
+ */
 const styles = StyleSheet.create({
   page: {
     paddingTop: 32,
@@ -98,6 +102,10 @@ const styles = StyleSheet.create({
   },
 });
 
+/** ReferencesPdfDocument component representing a PDF document containing professional references.
+ *
+ * @returns {JSX.Element} The rendered ReferencesPdfDocument component.
+ */
 export default function ReferencesPdfDocument() {
   return (
     <Document title="Ervin Pepic - Professional References" author="Ervin Pepic">

@@ -1,3 +1,7 @@
+/** HeadinsAndSubheadings component representing the headings and subheadings section of the portfolio website.
+ *
+ * @returns {JSX.Element} The rendered HeadinsAndSubheadings component.
+ */
 const HeadinsAndSubheadings = () => {
   return (
     <div>

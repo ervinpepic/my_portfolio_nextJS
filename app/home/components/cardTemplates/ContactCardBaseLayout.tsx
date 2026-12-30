@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { PiCertificateThin } from "react-icons/pi";
 import { GoArrowUpRight } from "react-icons/go";
-import { Contact } from "../../types/Contact";
+import { Contact } from "../../types";
 
+/** ContactCardBaseLayout component representing a card layout for contact information and links.
+ *
+ * @param {ContactCardProps} props - The props for the ContactCardBaseLayout component.
+ * @returns {JSX.Element} The rendered ContactCardBaseLayout component.
+ */
 const getDocumentLabel = (url: string, index: number) => {
   const lower = url.toLowerCase();
   if (lower.includes("cv")) return "View CV";
@@ -10,7 +15,11 @@ const getDocumentLabel = (url: string, index: number) => {
   if (lower.includes("ref")) return "References";
   return `Document ${index + 1}`;
 };
-
+/** ContactCardBaseLayout component representing a card layout for contact information and links.
+ *
+ * @param {ContactCardProps} props - The props for the ContactCardBaseLayout component.
+ * @returns {JSX.Element} The rendered ContactCardBaseLayout component.
+ */
 const getSocialLabel = (url: string, index: number) => {
   const lower = url.toLowerCase();
   if (lower.includes("mailto:") || lower.includes("mail")) return "Email";
@@ -19,6 +28,17 @@ const getSocialLabel = (url: string, index: number) => {
   return `Link ${index + 1}`;
 };
 
+/** ContactCardProps type representing the props for the ContactCardBaseLayout component.
+ *
+ * @typedef {Object} ContactCardProps
+ * @property {Contact["title"]} title - The title of the contact card.
+ * @property {string} subtitleFirst - The first subtitle of the contact card.
+ * @property {string} subtitleSecond - The second subtitle of the contact card.
+ * @property {Contact["description"]} description - The description of the contact card.
+ * @property {Contact["links"]} cvLinks - The links for CV, cover letter, and references.
+ * @property {Contact["links"]} contactLinks - The links for social networks and email.
+ * @property {"hero" | "footer"} [variant] - The variant of the contact card layout (default: "footer").
+ */ 
 type ContactCardProps = {
   title: Contact["title"];
   subtitleFirst: string;
@@ -29,6 +49,11 @@ type ContactCardProps = {
   variant?: "hero" | "footer";
 };
 
+/** ContactCardBaseLayout component representing a card layout for contact information and links.
+ *
+ * @param {ContactCardProps} props - The props for the ContactCardBaseLayout component.
+ * @returns {JSX.Element} The rendered ContactCardBaseLayout component.
+ */
 const ContactCardBaseLayout = ({
   description,
   cvLinks,

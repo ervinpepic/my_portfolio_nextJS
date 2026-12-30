@@ -9,6 +9,10 @@ export const size = {
 };
 export const contentType = "image/png";
 
+/** Generates an Open Graph image for the website.
+ *
+ * @returns {Promise<ImageResponse>} A promise that resolves to an ImageResponse object representing the Open Graph image.
+ */
 export default async function Image() {
   // Reads your existing cutout profile image directly from public/
   const profileImgBuffer = await readFile(
